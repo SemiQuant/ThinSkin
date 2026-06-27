@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thinskin"
+version = "0.1.0"
+description = "Identify and annotate thin (narrow) regions in STL meshes."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "SemiQuant", email = "JasonLimberis@ucsf.edu" },
+]
+keywords = ["stl", "mesh", "3d-printing", "thickness", "cad", "trimesh"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+    "click>=8.0",
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "trimesh>=3.20",
+    "rtree>=1.0",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "twine",
+    "pytest",
+]
+
+[project.urls]
+Homepage = "https://github.com/SemiQuant/ThinSkin"
+Repository = "https://github.com/SemiQuant/ThinSkin"
+Issues = "https://github.com/SemiQuant/ThinSkin/issues"
+
+[project.scripts]
+thinskin = "thinskin.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thinskin"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/thinskin",
+    "README.md",
+    "LICENSE",
+]
